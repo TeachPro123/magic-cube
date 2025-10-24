@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>3×3 魔方 — 稳定修正版（可视化 + 动画 + 前端求解检测）</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 左上 UI 控件区（课程演示用） -->
+  <div id="ui">
+    <div class="row">
+      <button id="scrambleBtn">随机打乱（20 步）</button>
+      <button id="solveBtn">自动求解（尝试前端求解器）</button>
+      <button id="undoBtn">自动复原（撤销历史）</button>
+      <button id="resetBtn">重置到页面初始</button>
+      <button id="copyFaceletBtn">复制 facelet</button>
+    </div>
+
+    <div class="row">
+      <input id="movesInput" placeholder="输入招式：R U R' U' 或连写 RUR'U'（支持 ' 和 2）" />
+      <button id="applyMovesBtn">执行招式</button>
+    </div>
+
+    <div id="info">状态：已就绪</div>
+
+    <hr/>
+
+    <div id="legend">
+      <h4>说明</h4>
+      <ul>
+        <li><b>自动求解：</b>尝试在浏览器载入并使用 JS 求解器（若可用则直接回放复原）。若不可用会把当前 <strong>54 字符面片（facelet）</strong> 复制到剪贴板，便于离线/后端求解。</li>
+        <li><b>复制 facelet：</b>把当前魔方状态（54 字符）复制到剪贴板，常用于你把字符串发到后端或本地 Python 的 kociemba 求解器。</li>
+      </ul>
+      <div id="solverStatus">求解器：检测中…</div>
+    </div>
+  </div>
+
+  <!-- 三维渲染容器：我们把 renderer.domElement 放到这个 div 中 -->
+  <div id="canvas"></div>
+
+  <!-- three.js 与 OrbitControls（渲染库） -->
+  <script src="https://unpkg.com/three@0.132.2/build/three.min.js"></script>
+  <script src="https://unpkg.com/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
+
+  <!-- 主脚本（module） -->
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
